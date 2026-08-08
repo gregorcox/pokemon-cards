@@ -5,11 +5,13 @@ export type PokemonCard = {
   name: string;
   hp: number;
   image: string;
+  type: string;
 };
 
 type PokeApiPokemon = {
   name: string;
   stats: { base_stat: number; stat: { name: string } }[];
+  types: { slot: number; type: { name: string } }[];
   sprites: {
     other: {
       "official-artwork": {
@@ -22,12 +24,14 @@ type PokeApiPokemon = {
 function toCard(data: PokeApiPokemon, id: number): PokemonCard {
   const hp = data.stats.find((s) => s.stat.name === "hp")?.base_stat ?? 0;
   const image = data.sprites.other["official-artwork"].front_default ?? "";
+  const type = data.types.find((t) => t.slot === 1)?.type.name ?? "normal";
 
   return {
     id,
     name: data.name,
     hp,
     image,
+    type,
   };
 }
 
