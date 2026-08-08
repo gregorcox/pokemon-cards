@@ -34,8 +34,8 @@ export function PokemonCard({ card }: Props) {
       className={`flex aspect-[5/7] flex-col rounded-lg border-2 bg-card p-3 shadow-sm ${styles.border}`}
     >
       <div className="mb-2 flex shrink-0 items-baseline justify-between gap-2">
-        <h2 className="text-base font-semibold capitalize md:text-lg">{card.name}</h2>
-        <p className="text-xs md:text-sm">
+        <h2 className="text-lg font-semibold capitalize">{card.name}</h2>
+        <p className="text-sm">
           <span className="font-bold">HP</span> {card.hp}
         </p>
       </div>
